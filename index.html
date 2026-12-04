@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foo'd Alfa — Food truck réunionnais en Tarentaise</title>
+    <meta name="description" content="Foo'd Alfa, food truck réunionnais 100 % maison sur les marchés de Moûtiers, Aime et Bourg-Saint-Maurice : rougail saucisse, caris, bouchons, samoussas. Formules dès 10 €.">
+    <meta name="theme-color" content="#3a5733">
+    <!-- Version de démonstration : pas d'indexation Google -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Aperçu quand le lien est partagé (WhatsApp, Facebook…) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Foo'd Alfa — Food truck réunionnais">
+    <meta property="og:description" content="Cuisine réunionnaise faite maison : caris, rougails, bouchons et samoussas, sur les marchés de Tarentaise.">
+    <!-- <meta property="og:image" content="https://VOTRE-DOMAINE/images/partage.jpg"> (image 1200×630) -->
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ecb13a'/%3E%3Cpath d='M2 40 L18 30 L28 38 L40 24 L62 40 L62 64 L2 64Z' fill='%233a5733'/%3E%3C/svg%3E">
+
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Le contenu (plats, prix, lieux, contact, histoire) vient de js/menu.js -->
+
+<header class="hero" id="top">
+
+    <!-- ====== L'AFFICHE : soleil levant derrière le piton, lagon ====== -->
+    <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <!-- ciel -->
+        <rect width="1440" height="900" fill="#f2ead6"/>
+
+        <!-- rayons du soleil (rotation lente) -->
+        <g transform="translate(960 500)" opacity="0.5">
+            <g style="animation: spin 60s linear infinite; transform-origin: 0 0;">
+                <g fill="#f5cd66">
+                    <path d="M-5,-235 L5,-235 L0,-178 Z"/>
+                    <path d="M-5,-235 L5,-235 L0,-178 Z" transform="rotate(30)"/>
+                    <path d="M-5,-235 L5,-235 L0,-178 Z" transform="rotate(60)"/>
+                    <path d="M-5,-235 L5,-235 L0,-178 Z" transform="rotate(90)"/>
+                    <path d="M-5,-235 L5,-235 L0,-178 Z" transform="rotate(120)"/>
+                    <path d="M-5,-235 L5,-235 L0,-178 Z" transform="rotate(150)"/>
+                    <path d="M-5,-235 L5,-235 L0,-178 Z" transform="rotate(180)"/>
+                    <path d="M-5,-235 L5,-235 L0,-178 Z" transform="rotate(210)"/>
+                    <path d="M-5,-235 L5,-235 L0,-178 Z" transform="rotate(240)"/>
+                    <path d="M-5,-235 L5,-235 L0,-178 Z" transform="rotate(270)"/>
+                    <path d="M-5,-235 L5,-235 L0,-178 Z" transform="rotate(300)"/>
+                    <path d="M-5,-235 L5,-235 L0,-178 Z" transform="rotate(330)"/>
+                </g>
+            </g>
+        </g>
+
+        <!-- soleil -->
+        <circle cx="960" cy="500" r="150" fill="#ecb13a"/>
+        <circle cx="960" cy="500" r="150" fill="none" stroke="#f5cd66" stroke-width="3" opacity="0.7"/>
+        <circle cx="960" cy="500" r="110" fill="#f5cd66" opacity="0.55"/>
+
+        <!-- collines arrière (mousse) -->
+        <path fill="#6e8a4d" opacity="0.85"
+              d="M0,640 L0,560 Q160,512 300,548 Q440,584 600,524 Q760,470 920,520 Q1080,566 1240,512 Q1350,476 1440,520 L1440,640 Z"/>
+
+        <!-- piton avant (cirque) -->
+        <path fill="#3a5733"
+              d="M0,660 L0,612 L150,576 L286,624 L430,500 L520,576 L660,452 L770,560 L880,512 L1010,584 L1150,536 L1290,592 L1440,556 L1440,660 Z"/>
+        <!-- arête lumineuse du piton -->
+        <path fill="none" stroke="#6e8a4d" stroke-width="4" opacity="0.5"
+              d="M430,500 L520,576 L660,452 L770,560"/>
+
+        <!-- sable -->
+        <path fill="#e3cf9f"
+              d="M0,652 Q360,636 720,654 Q1080,672 1440,650 L1440,712 L0,712 Z"/>
+
+        <!-- cocotiers sur la plage (comme sur le flyer) -->
+        <g fill="#284020">
+            <path d="M148,668 C142,630 146,590 170,548" fill="none" stroke="#284020" stroke-width="8" stroke-linecap="round"/>
+            <path d="M170,548 C140,526 104,532 86,556 C112,540 142,540 170,548 Z"/>
+            <path d="M170,548 C150,516 116,506 94,512 C124,518 150,530 170,548 Z"/>
+            <path d="M170,548 C184,514 214,504 240,512 C212,518 190,530 170,548 Z"/>
+            <path d="M170,548 C204,532 238,540 252,566 C226,550 198,548 170,548 Z"/>
+            <path d="M170,548 C166,518 178,496 196,486 C186,506 178,526 170,548 Z"/>
+
+            <path d="M236,666 C232,640 236,614 252,588" fill="none" stroke="#284020" stroke-width="6" stroke-linecap="round"/>
+            <path d="M252,588 C230,572 204,576 192,594 C210,582 232,582 252,588 Z"/>
+            <path d="M252,588 C264,564 288,558 306,564 C286,568 268,576 252,588 Z"/>
+            <path d="M252,588 C276,578 300,584 310,602 C292,592 272,590 252,588 Z"/>
+            <path d="M252,588 C240,566 222,560 206,562 C226,568 240,576 252,588 Z"/>
+        </g>
+
+        <!-- la remorque ouverte en stand, d'après la photo du marché
+             → cliquable : mène à la section « Notre histoire » -->
+        <defs>
+            <g id="hibiscus">
+                <circle cx="0" cy="-4.5" r="3.6"/><circle cx="4.3" cy="-1.4" r="3.6"/>
+                <circle cx="2.6" cy="3.7" r="3.6"/><circle cx="-2.6" cy="3.7" r="3.6"/>
+                <circle cx="-4.3" cy="-1.4" r="3.6"/><circle r="1.6" fill="#ecb13a"/>
+            </g>
+        </defs>
+        <a href="#histoire" class="remorque-link" tabindex="-1" aria-label="Notre histoire">
+            <!-- ombre au sol -->
+            <ellipse cx="664" cy="670" rx="140" ry="6" fill="#284020" opacity="0.18"/>
+
+            <!-- timon + roue jockey : c'est une remorque -->
+            <path d="M556,652 L504,662" stroke="#284020" stroke-width="6" stroke-linecap="round"/>
+            <path d="M512,660 L512,668" stroke="#284020" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="512" cy="670" r="4" fill="#284020"/>
+
+            <!-- bâche verte au fond -->
+            <rect x="560" y="536" width="210" height="90" fill="#6fa83f"/>
+            <path d="M590,536 V626 M626,536 V626 M712,536 V626 M744,536 V626" stroke="#8cc257" stroke-width="3" opacity="0.7"/>
+
+            <!-- drapeau de La Réunion -->
+            <g>
+                <rect x="640" y="544" width="58" height="38" fill="#2f4f95" stroke="#284020" stroke-width="1.5"/>
+                <path d="M669,571 L641,552 M669,571 L652,545 M669,571 L669,545 M669,571 L686,545 M669,571 L697,552"
+                      stroke="#f5cd66" stroke-width="2.4"/>
+                <path d="M652,582 L669,569 L686,582 Z" fill="#c8323a"/>
+            </g>
+
+            <!-- marmites au fond à droite -->
+            <rect x="712" y="598" width="22" height="20" rx="3" fill="#b9bfbb" stroke="#284020" stroke-width="2"/>
+            <rect x="709" y="595" width="28" height="4" rx="2" fill="#9aa29c"/>
+
+            <!-- montants du toit -->
+            <rect x="554" y="530" width="7" height="138" fill="#b9bfbb" stroke="#284020" stroke-width="2"/>
+            <rect x="769" y="530" width="7" height="138" fill="#b9bfbb" stroke="#284020" stroke-width="2"/>
+
+            <!-- toit métallique relevé (se soulève au survol) + cheminée -->
+            <g class="roof">
+                <rect x="746" y="500" width="10" height="20" fill="#9aa29c" stroke="#284020" stroke-width="2"/>
+                <rect x="544" y="516" width="242" height="15" rx="3" fill="#dfe3df" stroke="#284020" stroke-width="3"/>
+                <rect x="550" y="531" width="230" height="6" fill="#9aa29c"/>
+                <!-- vapeur qui sort de la cheminée (animée) -->
+                <g class="steam" stroke="#f7f0dc" stroke-width="4" stroke-linecap="round" fill="none">
+                    <path d="M744,494 q-7,-10 0,-20 q7,-10 0,-20"/>
+                    <path d="M752,492 q-7,-11 0,-22 q7,-11 0,-22"/>
+                    <path d="M760,494 q-7,-10 0,-20 q7,-10 0,-20"/>
+                </g>
+            </g>
+
+            <!-- vitrine réfrigérée -->
+            <rect x="596" y="586" width="62" height="34" rx="3" fill="#dce9ec" stroke="#284020" stroke-width="2"/>
+            <path d="M598,598 H656 M598,609 H656" stroke="#9aa29c" stroke-width="1.5"/>
+            <circle cx="612" cy="604" r="3" fill="#ecb13a"/><circle cx="626" cy="604" r="3" fill="#c99a52"/>
+            <circle cx="640" cy="615" r="3" fill="#ecb13a"/>
+
+            <!-- ardoises noires de chaque côté -->
+            <rect x="566" y="590" width="24" height="30" rx="2" fill="#1f2a1b" stroke="#284020" stroke-width="2"/>
+            <rect x="742" y="590" width="24" height="30" rx="2" fill="#1f2a1b" stroke="#284020" stroke-width="2"/>
+            <!-- panier de pics en bois -->
+            <rect x="676" y="606" width="24" height="14" rx="2" fill="#d8b67a" stroke="#284020" stroke-width="1.5"/>
+
+            <!-- comptoir -->
+            <rect x="554" y="619" width="222" height="7" rx="2" fill="#cfd3cf" stroke="#284020" stroke-width="2"/>
+
+            <!-- tissus de côté : hibiscus violet à gauche, jaune à droite -->
+            <rect x="556" y="626" width="30" height="42" fill="#7a5aa6" stroke="#284020" stroke-width="2"/>
+            <use href="#hibiscus" x="565" y="640" fill="#d6453d"/>
+            <use href="#hibiscus" x="577" y="657" fill="#ecb13a"/>
+            <rect x="744" y="626" width="30" height="42" fill="#ecb13a" stroke="#284020" stroke-width="2"/>
+            <path d="M748,660 q6,-6 12,0 t12,0" stroke="#3d8d86" stroke-width="2" fill="none"/>
+
+            <!-- nappe blanche avec le logo et les hibiscus -->
+            <rect x="586" y="626" width="158" height="42" fill="#f7f0dc" stroke="#284020" stroke-width="2"/>
+            <use href="#hibiscus" x="604" y="642" fill="#d6453d"/>
+            <use href="#hibiscus" x="622" y="656" fill="#ecb13a"/>
+            <use href="#hibiscus" x="708" y="642" fill="#d6453d"/>
+            <use href="#hibiscus" x="728" y="656" fill="#ecb13a"/>
+            <g>
+                <rect x="650" y="630" width="32" height="32" fill="#f2ead6" stroke="#3a5733" stroke-width="1.5"/>
+                <circle cx="673" cy="645" r="5" fill="#ecb13a"/>
+                <path d="M652,660 L664,646 L680,660 Z" fill="#3a5733"/>
+                <path d="M652,660 H680" stroke="#3d8d86" stroke-width="2"/>
+            </g>
+        </a>
+
+        <!-- lagon clair -->
+        <path fill="#74b8af"
+              d="M0,700 Q360,684 720,702 Q1080,720 1440,698 L1440,760 L0,760 Z"/>
+
+        <!-- océan -->
+        <path fill="#3d8d86"
+              d="M0,742 Q360,726 720,744 Q1080,762 1440,740 L1440,900 L0,900 Z"/>
+
+        <!-- crêtes d'écume (léger flottement) -->
+        <g stroke="#f2ead6" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.6"
+           style="animation: sway 6s ease-in-out infinite;">
+            <path d="M120,800 q40,-12 80,0 t80,0"/>
+            <path d="M520,830 q40,-12 80,0 t80,0"/>
+            <path d="M960,808 q40,-12 80,0 t80,0"/>
+            <path d="M300,860 q40,-12 80,0 t80,0"/>
+            <path d="M820,866 q40,-12 80,0 t80,0"/>
+            <path d="M1180,838 q40,-12 80,0 t80,0"/>
+        </g>
+    </svg>
+
+    <div class="topbar">
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="#carte">La carte</a></li>
+                <li><a href="#ou">Où nous trouver</a></li>
+                <li class="cta"><a href="#commander">Commander</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="brand">
+        <h1 class="wordmark">Foo<span class="apo">'</span>d Alfa</h1>
+        <p class="subtitle">Food truck réunionnais</p>
+    </div>
+
+    <!-- Légende de l'affiche : où est le camion aujourd'hui (rempli par js/app.js) -->
+    <div class="today" id="today">
+        <div class="today-text" id="today-text"></div>
+        <div class="today-actions">
+            <a class="btn btn--forest" href="#commander">Commander</a>
+            <a class="btn btn--line" href="#carte">Voir la carte</a>
+        </div>
+    </div>
+</header>
+
+<!-- ====================== L'HISTOIRE ====================== -->
+<section class="section" id="histoire">
+    <div class="story" id="story">
+        <div class="story-text">
+            <div class="sun-seam" aria-hidden="true"></div>
+            <h2 class="section-title" id="story-title"></h2>
+            <p id="story-text"></p>
+        </div>
+    </div>
+</section>
+
+<!-- ====================== LA CARTE (ARDOISE) ====================== -->
+<section class="section section--alt" id="carte">
+    <div class="wrap">
+        <div class="menu-head">
+            <h2 class="section-title">La carte</h2>
+            <p class="section-intro">100 % maison. Les plats du jour tournent au fil de la semaine.</p>
+        </div>
+
+        <div class="board">
+            <div class="board-plats">
+                <h3 id="plats-title">Plats du jour</h3>
+                <ul class="dishes" id="plats-list"></ul>
+            </div>
+
+            <div class="board-formules">
+                <h3>Formules</h3>
+                <ul class="formules" id="formules-list"></ul>
+                <p class="footnotes">
+                    * Boisson au choix : canette, bouteille d’eau ou café.<br>
+                    ** 6 bouchées au choix : bouchons, samoussas ou bonbons piment.
+                </p>
+            </div>
+
+            <div class="board-specs">
+                <h3>Spécialités maison</h3>
+                <ul class="dishes" id="specialites-list"></ul>
+            </div>
+
+            <div class="board-carte">
+                <h3>À la carte</h3>
+                <ul class="carte-list" id="carte-list"></ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================== OÙ TROUVER LE CAMION / COMMANDER ====================== -->
+<section class="section" id="ou">
+    <div class="wrap">
+        <div class="practical-head">
+            <h2 class="section-title">Où trouver le camion</h2>
+        </div>
+
+        <div class="practical-grid">
+            <div id="emplacements"></div>
+
+            <div class="panel panel--order" id="commander">
+                <h3>Commander</h3>
+                <p>Passez commande au moins 12h à l’avance. Le paiement se fait à la commande.</p>
+                <div class="panel-actions" id="order-actions"></div>
+            </div>
+        </div>
+
+        <p class="social" id="social"></p>
+    </div>
+</section>
+
+<svg class="footer-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#74b8af" opacity="0.5" d="M0,50 Q240,20 480,44 T960,44 T1440,40 L1440,90 L0,90 Z"/>
+    <path fill="#3d8d86" d="M0,64 Q240,38 480,60 T960,58 T1440,56 L1440,90 L0,90 Z"/>
+</svg>
+
+<footer class="site-footer">
+    <p>© <span id="annee">2026</span> Foo’d Alfa, cuisine réunionnaise faite maison</p>
+    <p><a href="mentions-legales.html">Mentions légales</a></p>
+</footer>
+
+<noscript>
+    <p style="text-align:center;padding:1rem">Activez JavaScript pour afficher la carte.</p>
+</noscript>
+
+<script src="js/menu.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

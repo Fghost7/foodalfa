@@ -1,0 +1,542 @@
+/* ============================================================
+   FOO'D ALFA — Affiche de voyage, l'île au soleil
+   Papier sérigraphié, cirque, soleil, lagon.
+   La carte est une ardoise verte, comme au comptoir du camion.
+   ============================================================ */
+/* Polices hébergées sur le site (pas d'appel à Google : plus rapide, conforme RGPD) */
+@font-face {
+    font-family: 'Fraunces'; font-style: normal; font-weight: 400 900; font-display: swap;
+    src: url('../fonts/fraunces.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Fraunces'; font-style: italic; font-weight: 400 900; font-display: swap;
+    src: url('../fonts/fraunces-italic.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Hanken Grotesk'; font-style: normal; font-weight: 300 700; font-display: swap;
+    src: url('../fonts/hanken-grotesk.woff2') format('woff2');
+}
+
+:root {
+    --paper:    #f2ead6;   /* papier sérigraphie */
+    --paper-2:  #ebe0c7;   /* strate plus chaude */
+    --forest:   #3a5733;   /* vert des cirques (logo) */
+    --forest-d: #284020;   /* ombre des reliefs */
+    --moss:     #6e8a4d;   /* lumière sur les collines */
+    --sun:      #ecb13a;   /* le soleil */
+    --sun-l:    #f5cd66;   /* coeur du soleil */
+    --ocean:    #3d8d86;   /* le lagon */
+    --ocean-l:  #74b8af;   /* eau peu profonde */
+    --sand:     #e3cf9f;   /* le sable */
+    --ink:      #2b3a23;   /* texte profond */
+    --ink-dim:  rgba(43, 58, 35, 0.7);
+    --chalk:     rgba(242, 234, 214, 0.78);  /* texte secondaire sur l'ardoise */
+    --chalk-dim: rgba(242, 234, 214, 0.3);   /* filets sur l'ardoise */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+}
+
+/* Grain papier / sérigraphie sur toute la page */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.07;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.serif { font-family: 'Fraunces', serif; font-optical-sizing: auto; }
+
+/* ============================================================
+   BOUTONS
+   ============================================================ */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0.75rem 1.5rem; border-radius: 100px;
+    font-family: inherit; font-size: 0.98rem; font-weight: 600;
+    text-decoration: none; white-space: nowrap;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+.btn--sun  { background: var(--sun); color: var(--forest-d); }
+.btn--sun:hover { background: var(--sun-l); }
+.btn--forest { background: var(--forest); color: var(--paper); }
+.btn--forest:hover { background: var(--forest-d); }
+.btn--line { color: var(--forest); border: 2px solid var(--forest); }
+.btn--line:hover { background: var(--forest); color: var(--paper); }
+
+a:focus-visible, .btn:focus-visible {
+    outline: 3px solid var(--forest);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+.btn:focus-visible { border-radius: 100px; }
+
+/* Info manquante : visible pour ne pas l'oublier avant la mise en ligne */
+.todo {
+    display: inline-block; padding: 0.6rem 1rem; border-radius: 12px;
+    border: 2px dashed var(--ocean); color: var(--ocean);
+    font-size: 0.88rem; font-weight: 600; background: rgba(116, 184, 175, 0.12);
+}
+
+/* ============================================================
+   HERO — l'affiche
+   ============================================================ */
+.hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* --- navigation --- */
+.topbar {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    padding: 1.8rem 1.5rem 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.9rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--forest);
+    font-size: 0.95rem;
+    font-weight: 600;
+    position: relative;
+    padding: 0.5rem 0.2rem;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0.2rem;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--sun);
+    transition: width 0.35s ease;
+}
+nav a:hover { color: var(--forest-d); }
+nav a:hover::after { width: 100%; }
+
+nav .cta a {
+    color: var(--paper);
+    font-weight: 700;
+    padding: 0.6rem 1.4rem;
+    border-radius: 100px;
+    background: var(--forest);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+nav .cta a::after { display: none; }
+nav .cta a:hover { color: var(--forest-d); background: var(--sun); }
+
+/* --- wordmark --- */
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: clamp(2.5rem, 9vh, 6rem) 1.5rem 0;
+    position: relative;
+    z-index: 2;
+}
+
+/* halo papier pour garantir la lisibilité par-dessus l'illustration */
+.brand::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(760px, 92vw);
+    height: 360px;
+    background: radial-gradient(ellipse 60% 60% at 50% 40%,
+        rgba(242, 234, 214, 0.92) 0%,
+        rgba(242, 234, 214, 0.55) 45%,
+        transparent 72%);
+    z-index: -1;
+}
+
+.wordmark {
+    font-family: 'Fraunces', serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: clamp(3.4rem, 13vw, 9.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+    color: var(--forest);
+    animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.wordmark .apo { font-style: italic; font-weight: 500; }
+
+.subtitle {
+    margin-top: 1.2rem;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+    color: var(--forest);
+    animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s both;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* --- la légende de l'affiche : aujourd'hui + actions --- */
+.today {
+    position: relative;
+    z-index: 3;
+    margin: auto auto clamp(1.5rem, 5vh, 3rem);
+    width: min(860px, calc(100% - 2rem));
+    background: var(--paper);
+    border: 2px solid var(--forest);
+    border-radius: 22px;
+    padding: 1.2rem 1.4rem 1.2rem 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem 1.6rem;
+    animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
+}
+.today-text { flex: 1; min-width: 0; }
+.today-when {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    color: var(--forest);
+}
+.today-where { margin-top: 0.2rem; font-size: 0.98rem; line-height: 1.5; color: var(--ink); }
+.today-dish  { margin-top: 0.35rem; font-size: 0.9rem; color: var(--ink-dim); }
+.today-dish strong { color: var(--forest); font-weight: 600; }
+.today-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+/* ============================================================
+   SECTIONS — structure commune
+   ============================================================ */
+.section { padding: 6.5rem 1.5rem; }
+.section--alt { background: var(--paper-2); }
+.wrap { max-width: 1080px; margin: 0 auto; }
+
+.section-title {
+    font-family: 'Fraunces', serif; font-optical-sizing: auto;
+    font-weight: 500; font-style: italic;
+    font-size: clamp(2rem, 4.8vw, 3rem); line-height: 1.1; color: var(--forest);
+}
+.section-intro {
+    max-width: 52ch; margin-top: 0.9rem; color: var(--ink-dim);
+    font-size: 1.02rem; line-height: 1.7;
+}
+
+/* ============================================================
+   L'HISTOIRE
+   ============================================================ */
+.story {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+}
+.story.has-photo {
+    max-width: 1080px;
+    grid-template-columns: 1fr 1.1fr;
+    text-align: left;
+}
+.story-photo {
+    border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3;
+    border: 2px solid var(--forest);
+}
+.story-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.story .section-title { margin-bottom: 1.4rem; }
+.story p {
+    max-width: 54ch;
+    line-height: 1.85;
+    font-size: clamp(1rem, 1.4vw, 1.12rem);
+    color: var(--ink-dim);
+}
+.story:not(.has-photo) p { margin: 0 auto; }
+.sun-seam {
+    width: 44px; height: 44px; margin: 0 auto 2.2rem; border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, var(--sun-l), var(--sun));
+    box-shadow: 0 0 0 6px rgba(236, 177, 58, 0.18), 0 0 0 12px rgba(236, 177, 58, 0.08);
+}
+.story.has-photo .sun-seam { margin-left: 0; }
+
+/* ============================================================
+   LA CARTE — l'ardoise
+   ============================================================ */
+.menu-head { text-align: center; margin-bottom: 2.6rem; }
+.menu-head .section-intro { margin-left: auto; margin-right: auto; }
+
+.board {
+    background: var(--forest);
+    color: var(--paper);
+    border-radius: 30px;
+    padding: clamp(2rem, 5vw, 3.6rem);
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-areas:
+        "plats formules"
+        "specs carte";
+    gap: 3.2rem 4.5rem;
+    position: relative;
+}
+/* liseré intérieur, comme le cadre d'une ardoise */
+.board::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--chalk-dim);
+    border-radius: 22px;
+    pointer-events: none;
+}
+.board-plats    { grid-area: plats; }
+.board-formules { grid-area: formules; }
+.board-specs    { grid-area: specs; }
+.board-carte    { grid-area: carte; }
+
+.board h3 {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 500;
+    font-size: 1.75rem; line-height: 1.15; color: var(--sun-l);
+    padding-bottom: 0.8rem; margin-bottom: 0.4rem;
+    border-bottom: 1px solid var(--chalk-dim);
+}
+.board h3 .h3-price { font-style: normal; font-weight: 600; font-size: 1.2rem; color: var(--sun); }
+.board-note { font-size: 0.86rem; color: var(--chalk); margin: 0.2rem 0 0.6rem; line-height: 1.5; }
+
+/* --- un plat --- */
+.dishes { list-style: none; }
+.dish {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 0.95rem 0;
+    border-bottom: 1px dashed var(--chalk-dim);
+}
+.dish:last-child { border-bottom: 0; }
+.dish-thumb {
+    flex-shrink: 0; width: 68px; height: 68px; border-radius: 50%;
+    overflow: hidden; border: 2px solid var(--sun);
+}
+.dish-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dish-body { flex: 1; min-width: 0; }
+.dish-line { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.dish-name {
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.22rem;
+    line-height: 1.25; color: var(--paper);
+}
+.dish-tag {
+    font-size: 0.8rem; font-weight: 600; color: var(--forest-d);
+    background: var(--sun); border-radius: 100px; padding: 0.12rem 0.6rem;
+}
+.dish-tag--soft { background: transparent; color: var(--sun-l); padding: 0; font-style: italic; font-weight: 500; }
+.dish-price {
+    margin-left: auto; font-family: 'Fraunces', serif; font-weight: 600;
+    font-size: 1.1rem; color: var(--sun); white-space: nowrap;
+}
+.dish-ing { margin-top: 0.3rem; font-size: 0.9rem; line-height: 1.55; color: var(--chalk); }
+.dish.is-today .dish-name { color: var(--sun-l); }
+
+/* --- les formules --- */
+.formules { list-style: none; }
+.formule {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.95rem 0; border-bottom: 1px dashed var(--chalk-dim);
+}
+.formule:last-child { border-bottom: 0; }
+.formule-body { flex: 1; }
+.formule-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.18rem; color: var(--paper); }
+.formule-compo { margin-top: 0.2rem; font-size: 0.88rem; line-height: 1.5; color: var(--chalk); }
+.formule-price {
+    flex-shrink: 0; width: 62px; height: 62px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--sun); color: var(--forest-d);
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.25rem;
+}
+.footnotes { margin-top: 0.8rem; font-size: 0.8rem; line-height: 1.6; color: var(--chalk); }
+
+/* --- à la carte (liste à pointillés) --- */
+.carte-list { list-style: none; }
+.carte-list li {
+    display: flex; align-items: baseline; gap: 0.6rem;
+    padding: 0.7rem 0;
+}
+.carte-list .nom { color: var(--paper); font-size: 0.98rem; line-height: 1.4; }
+.carte-list .dots {
+    flex: 1; min-width: 1.5rem;
+    border-bottom: 2px dotted var(--chalk-dim); transform: translateY(-4px);
+}
+.carte-list .val {
+    font-family: 'Fraunces', serif; font-weight: 600; color: var(--sun); white-space: nowrap;
+}
+
+/* ============================================================
+   OÙ TROUVER LE CAMION / COMMANDER
+   ============================================================ */
+.practical-head { margin-bottom: 2.4rem; }
+
+.spots { list-style: none; }
+.spots li {
+    display: grid; grid-template-columns: 11rem 1fr auto; gap: 0.3rem 1.2rem; align-items: baseline;
+    padding: 1rem 0; border-bottom: 1px dashed rgba(58, 87, 51, 0.3);
+}
+.spots strong { font-family: 'Fraunces', serif; font-weight: 600; font-size: 1.1rem; color: var(--forest); }
+.spots .spot-time { font-weight: 600; color: var(--forest); white-space: nowrap; }
+.spots li.is-today {
+    background: var(--sun-l); border-radius: 14px; border-bottom-color: transparent;
+    padding-left: 1rem; padding-right: 1rem; margin: 0 -1rem;
+}
+.spots .spot-today { font-size: 0.8rem; font-weight: 600; color: var(--forest-d); margin-left: 0.4rem; }
+
+.practical-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem 4rem;
+    align-items: start;
+}
+.panel {
+    border-radius: 26px; padding: 2.2rem 2rem;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;
+}
+.panel--order { background: var(--forest); color: var(--paper); }
+.panel h3 {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 500;
+    font-size: 1.9rem; line-height: 1.1;
+}
+.panel--order h3 { color: var(--sun-l); }
+.panel p { font-size: 1rem; line-height: 1.7; max-width: 46ch; }
+.panel--order p { color: var(--chalk); }
+.panel-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 0.6rem; }
+.panel--order .btn--line { color: var(--paper); border-color: var(--paper); }
+.panel--order .btn--line:hover { background: var(--paper); color: var(--forest); }
+.panel--order .btn:focus-visible { outline-color: var(--sun-l); }
+.panel--order .todo { color: var(--sun-l); border-color: var(--sun-l); background: rgba(245, 205, 102, 0.1); }
+
+.social { margin-top: 2rem; color: var(--ink-dim); font-size: 0.95rem; }
+.social:empty { display: none; }
+.social a { color: var(--forest); font-weight: 600; }
+
+/* ============================================================
+   PIED DE PAGE
+   ============================================================ */
+.footer-wave {
+    display: block;
+    width: 100%;
+    height: 90px;
+    margin-bottom: -1px; /* colle au pied de page */
+}
+.section--alt + .footer-wave { background: var(--paper-2); }
+.site-footer {
+    background: var(--ocean); color: var(--paper);
+    padding: 1.6rem 1.5rem 2rem; text-align: center; font-size: 0.88rem;
+}
+.site-footer a { color: var(--paper); }
+.site-footer a:focus-visible { outline-color: var(--paper); }
+
+/* ============================================================
+   LA REMORQUE CLIQUABLE → « Notre histoire »
+   ============================================================ */
+.remorque-link { cursor: pointer; }
+.remorque-link .roof { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.remorque-link:hover .roof { transform: translateY(-9px); }
+
+/* la vapeur : la cuisine tourne */
+.steam path { opacity: 0; animation: steam 3.2s ease-out infinite; }
+.steam path:nth-child(2) { animation-delay: 1.05s; }
+.steam path:nth-child(3) { animation-delay: 2.1s; }
+@keyframes steam {
+    0%   { opacity: 0;   transform: translateY(8px); }
+    25%  { opacity: 0.85; }
+    100% { opacity: 0;   transform: translateY(-26px); }
+}
+
+/* arrivée sur l'histoire après un clic sur la remorque */
+.story.is-arrived .sun-seam   { animation: seam-pop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both; }
+.story.is-arrived .story-photo { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
+.story.is-arrived .section-title { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both; }
+.story.is-arrived p { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.62s both; }
+@keyframes seam-pop {
+    0%   { transform: scale(0.3); opacity: 0; }
+    60%  { transform: scale(1.3); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* ============================================================
+   ANIMATIONS DE LA SCÈNE (soleil, écume)
+   ============================================================ */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes sway { 0%,100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 860px) {
+    .board {
+        grid-template-columns: 1fr;
+        grid-template-areas: "plats" "formules" "specs" "carte";
+        gap: 2.8rem;
+    }
+    .practical-grid { grid-template-columns: 1fr; }
+    .story.has-photo { grid-template-columns: 1fr; text-align: center; }
+    .story.has-photo .sun-seam { margin-left: auto; }
+    .story.has-photo p { margin: 0 auto; }
+    .story-photo { max-width: 420px; margin: 0 auto; aspect-ratio: 4 / 3; }
+}
+
+@media (max-width: 640px) {
+    nav ul { gap: 0.2rem 1rem; }
+    nav a  { font-size: 0.86rem; }
+    nav .cta a { padding: 0.5rem 1.1rem; }
+    .today { flex-direction: column; align-items: stretch; text-align: center; padding: 1.2rem; }
+    .today-actions { justify-content: center; }
+    .today-actions .btn { flex: 1; }
+    .section { padding: 4.5rem 1.2rem; }
+    .board { border-radius: 22px; padding: 1.8rem 1.3rem; }
+    .board::before { inset: 8px; border-radius: 16px; }
+    .board h3 { font-size: 1.5rem; }
+    .dish-thumb { width: 56px; height: 56px; }
+    .spots li { grid-template-columns: 1fr auto; }
+    .spots li > span:not(.spot-time) { grid-column: 1 / -1; grid-row: 2; color: var(--ink-dim); }
+    .panel { padding: 1.8rem 1.4rem; }
+}
+
+@media (max-width: 440px) {
+    nav ul { gap: 0.2rem 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .steam path { opacity: 0.5; }
+}
